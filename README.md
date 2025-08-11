@@ -40,3 +40,44 @@ python python quick_sort.py
 
 ---
 
+# Task 2: Scheduling classes using a greedy algorithm
+
+This project implements a greedy algorithm to assign teachers to subjects in order to cover all subjects with a minimal number of teachers.
+
+
+## Problem Description
+
+Given a set of subjects and a list of teachers with the subjects they can teach, the goal is to create a schedule that:
+
+- Covers all subjects.
+- Minimizes the number of teachers assigned.
+- Assigns teachers based on who covers the most uncovered subjects at each step.
+- Breaks ties by selecting the youngest teacher.
+
+
+## Implementation Details
+
+- The program defines a `Teacher` class with attributes:
+  - `first_name`
+  - `last_name`
+  - `age`
+  - `email`
+  - `can_teach_subjects` (set of subjects the teacher can teach)
+  - `assigned_subjects` (set of subjects assigned in the final schedule)
+
+- The main function `create_schedule(subjects, teachers)` applies a greedy set cover heuristic:
+  - Iteratively selects the teacher who covers the most uncovered subjects.
+  - In case of ties, selects the youngest teacher.
+  - Assigns subjects and removes them from the uncovered set.
+  - Returns a list of selected teachers with assigned subjects, or `None` if coverage is impossible.
+
+
+## How to Run
+
+```bash
+python greedy_algorithm.py
+```
+
+## Result
+
+![Logistics Network Graph](results/greedy_algorithm.jpg)
